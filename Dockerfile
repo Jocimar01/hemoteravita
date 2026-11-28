@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build reprodutível: versão de base fixada por digest (atualizado pelo Dependabot).
-FROM python:3.12-slim-bookworm AS base
+FROM python:3.15-slim-bookworm AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
