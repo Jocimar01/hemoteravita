@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: TruffleHog (secret scanning)
-        uses: trufflesecurity/trufflehog@v3.83.7
+        uses: trufflesecurity/trufflehog@v3.100.1
         with:
           # A action já passa --fail internamente; repetir a flag faz o
           # próprio trufflehog recusar os argumentos ("flag 'fail' cannot
