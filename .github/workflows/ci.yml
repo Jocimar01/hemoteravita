@@ -52,11 +52,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e . pip-audit
-      # --skip-editable: o próprio pacote "hemoteravita" é instalado em modo
-      # editable e não existe no PyPI — sem esta flag, --strict falha sempre
-      # a tentar auditar o nosso próprio código como se fosse uma dependência
-      # externa publicada (falso positivo, não uma vulnerabilidade real).
-      - run: pip-audit --strict --skip-editable
+      # O próprio pacote "hemoteravita" nunca está no PyPI (nem faria
+      # sentido estar — não é uma dependência de terceiros), por isso é
+      # excluído explicitamente da lista antes de auditar. `--skip-editable`
+      # sozinho não resolve: com `--strict` ainda conta a distribuição
+      # saltada como erro ("distribution marked as editable"). Gerar um
+      # requirements.txt sem a nossa própria linha e auditar esse ficheiro
+      # é a forma correta de auditar só as dependências de terceiros.
+      - run: |
+          pip list --format=freeze | grep -v '^hemoteravita==' > requirements-audit.txt
+          pip-audit --strict -r requirements-audit.txt
 
   tests:
     runs-on: ubuntu-latest
