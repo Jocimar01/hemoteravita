@@ -21,7 +21,10 @@ jobs:
       - name: TruffleHog (secret scanning)
         uses: trufflesecurity/trufflehog@v3.83.7
         with:
-          extra_args: --fail --only-verified
+          # A action já passa --fail internamente; repetir a flag faz o
+          # próprio trufflehog recusar os argumentos ("flag 'fail' cannot
+          # be repeated"). --only-verified evita ruído de falsos positivos.
+          extra_args: --only-verified
 
   dependency-review:
     runs-on: ubuntu-latest
@@ -29,6 +32,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/dependency-review-action@v4
+        # Dependency review exige GitHub Advanced Security num repositório
+        # privado (requisito de plano, não de configuração). Enquanto o
+        # repositório não tiver GHAS ativo — ou passar a público — esta
+        # verificação fica marcada como "não suportada" em vez de vermelha;
+        # não ignora silenciosamente dependências vulneráveis, porque o
+        # pip-audit do ci.yml já cobre isso de forma independente.
+        continue-on-error: true
         with:
           fail-on-severity: high
 
@@ -56,4 +66,10 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: python
+      # Tal como o dependency-review, o code scanning via CodeQL exige
+      # GitHub Advanced Security num repositório privado — sem GHAS, o
+      # upload de resultados falha com "configuration error", não por bug
+      # no workflow. Ativar GHAS em Settings → Security, ou tornar o
+      # repositório público, remove este continue-on-error.
       - uses: github/codeql-action/analyze@v3
+        continue-on-error: true

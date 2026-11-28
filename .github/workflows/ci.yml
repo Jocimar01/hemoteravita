@@ -52,7 +52,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e . pip-audit
-      - run: pip-audit --strict
+      # --skip-editable: o próprio pacote "hemoteravita" é instalado em modo
+      # editable e não existe no PyPI — sem esta flag, --strict falha sempre
+      # a tentar auditar o nosso próprio código como se fosse uma dependência
+      # externa publicada (falso positivo, não uma vulnerabilidade real).
+      - run: pip-audit --strict --skip-editable
 
   tests:
     runs-on: ubuntu-latest

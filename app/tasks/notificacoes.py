@@ -20,9 +20,7 @@ _enviados: set[str] = set()  # placeholder in-memory; produção usa Redis SETNX
 
 
 @celery_app.task(name="notificacoes.enviar_lembrete_vacina", bind=True, max_retries=3)  # type: ignore[misc]
-def enviar_lembrete_vacina(
-    self: Any, evento_id: str, doador_id: str, email: str
-) -> dict[str, str]:
+def enviar_lembrete_vacina(self: Any, evento_id: str, doador_id: str, email: str) -> dict[str, str]:
     if evento_id in _enviados:
         logger.info("notificacao_ja_enviada", evento_id=evento_id)
         return {"status": "ja_enviado"}
