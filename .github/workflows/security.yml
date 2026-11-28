@@ -31,7 +31,7 @@ jobs:
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         # Dependency review exige GitHub Advanced Security num repositório
         # privado (requisito de plano, não de configuração). Enquanto o
         # repositório não tiver GHAS ativo — ou passar a público — esta
