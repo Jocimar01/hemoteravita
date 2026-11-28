@@ -1,0 +1,30 @@
+name: Relatório de Bug
+description: Reportar um comportamento incorreto da plataforma Hemoteravita
+labels: ["bug"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que aconteceu? O que esperavas que acontecesse?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      placeholder: "ex.: produção / staging, versão da app, navegador"
+  - type: checkboxes
+    id: seguranca
+    attributes:
+      label: Segurança
+      options:
+        - label: Este relatório envolve uma potencial vulnerabilidade de segurança
+          required: false
+    description: Se marcaste a opção acima, por favor NÃO submetas este issue público — segue o processo em SECURITY.md (divulgação responsável, canal privado).

@@ -1,0 +1,20 @@
+name: Pedido de Funcionalidade
+description: Sugerir uma nova funcionalidade para a plataforma Hemoteravita
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas

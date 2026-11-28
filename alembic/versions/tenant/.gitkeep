@@ -1,0 +1,2 @@
+# Migrações específicas de tenant (clínica parceira) vão aqui.
+# Ver alembic/env.py e docs/ARCHITECTURE.md § Multi-tenancy.

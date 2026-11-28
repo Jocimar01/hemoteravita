@@ -1,0 +1,56 @@
+# --- Segredos (NUNCA commitar) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+
+# --- Testes / cobertura ---
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Alembic (não ignorar versions/, só artefactos locais) ---
+alembic/*.log
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- SO ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+*.pid
+
+# --- Dados locais / uploads de teste ---
+uploads/
+media/
+*.sqlite3
+
+# --- SBOM / relatórios gerados ---
+sbom.json
+bandit-report.json

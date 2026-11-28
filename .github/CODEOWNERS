@@ -1,0 +1,9 @@
+# Revisão obrigatória por área (ISO 27001 A.8.28 — codificação segura).
+# Substitui @jocimar01 pelo(s) handle(s) reais da equipa antes de produção.
+
+*                           @jocimar01
+/app/core/security.py      @jocimar01
+/app/core/config.py        @jocimar01
+/.github/workflows/        @jocimar01
+/compliance/               @jocimar01
+/SECURITY.md               @jocimar01

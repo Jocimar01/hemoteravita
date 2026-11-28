@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write   # para assinatura keyless (cosign/sigstore)
+
+jobs:
+  build-and-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build reprodutível da imagem Docker
+        run: |
+          docker buildx build --platform linux/amd64 \
+            --tag hemoteravita:${{ github.ref_name }} \
+            --output type=docker,dest=image.tar \
+            .
+
+      - name: Instalar cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Assinar artefacto (keyless, OIDC do GitHub Actions)
+        run: cosign sign-blob --yes image.tar --output-signature image.tar.sig
+
+      - name: Gerar SBOM da imagem
+        run: |
+          pip install cyclonedx-bom
+          cyclonedx-py environment -o sbom-release.json
+
+      - name: Criar release com artefactos + notas automáticas
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            image.tar
+            image.tar.sig
+            sbom-release.json
+          generate_release_notes: true
